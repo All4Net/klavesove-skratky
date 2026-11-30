@@ -228,7 +228,7 @@
     $('#crumbs').hidden = !CFG.STANDALONE && name === 'home';   // v Light verzii je menu v hornej lište stále
     $$('#crumbs [data-step]').forEach((c) => c.classList.toggle('active', c.dataset.step === name));
     document.body.dataset.view = name;
-    if (name === 'practice' && wiz.built) { wizEqualize(); if (wiz.i < 5) wiz.inputs[wiz.i].focus({ preventScroll: true }); }   // Light: kurzor rovno v čase aplikácie
+    if (name === 'practice' && wiz.built) { wizEqualize(); wizFocus(); }   // Light: kurzor rovno na stopkách aplikácie
     try { history.replaceState(null, '', '#' + name); } catch (e) { /* ignore */ }
     if (userClick) {
       window.scrollTo(0, 0);
@@ -960,9 +960,9 @@
   }
 
   /* ===== Light: praktický test po jednej aplikácii =====
-     Jedna karta naraz: úlohy, na konci karty čas aplikácie. Po zadaní času sa ide na ďalšiu kartu,
-     medzi kartami sa dá chodiť aj šípkami. Posledný krok je súhrn s výsledným časom. */
-  const wiz = { i: 0, d: [null, null, null, null, null], built: false, secs: [], inputs: [], pills: [], nav: null };
+     Jedna karta naraz: úlohy a dole stopky aplikácie (zapnúť na začiatku, zastaviť po dokončení).
+     Medzi kartami sa chodí tlačidlami alebo šípkami. Posledný krok je súhrn s výsledným časom. */
+  const wiz = { i: 0, d: [null, null, null, null, null], built: false, secs: [], sw: [], running: -1, t0: 0, timer: null, pills: [], nav: null };
 
   function wizTotal() { return wiz.d.reduce((a, b) => a + (b || 0), 0); }
   function wizAll() { return wiz.d.every((v) => v != null); }
@@ -989,16 +989,21 @@
 
     // pätička každej karty: čas aplikácie a tlačidlá
     wiz.secs.forEach((sec, i) => {
-      const input = el('input');
-      input.type = 'text'; input.inputMode = 'numeric'; input.placeholder = '0:00'; input.autocomplete = 'off'; input.maxLength = 4;
-      input.setAttribute('aria-label', 'Čas aplikácie ' + names[i]);
-      input.addEventListener('focus', () => input.select());
-      input.addEventListener('input', (e) => onWizTime(i, input, e));
-      input.addEventListener('keydown', (e) => onWizTimeKey(i, input, e));
-      wiz.inputs.push(input);
-
-      const lab = el('label', 'step-time');
-      lab.append(el('span', null, 'Čas aplikácie'), input, el('small', null, 'napr. 145 = 1:45'));
+      // stopky aplikácie: zapni na začiatku, zastav po dokončení; Vynulovať zmaže čas tejto aplikácie
+      const display = el('span', 'sw-time', '0:00');
+      const startBtn = el('button', 'btn cta', 'Štart');
+      const stopBtn = el('button', 'btn stop', 'Stop');
+      const resetBtn = el('button', 'btn ghost', 'Vynulovať');
+      startBtn.type = stopBtn.type = resetBtn.type = 'button';
+      startBtn.addEventListener('click', () => swStart(i));
+      stopBtn.addEventListener('click', () => swStop(i));
+      resetBtn.addEventListener('click', () => swReset(i));
+      const warn = el('small', 'sw-warn');
+      const lab = el('div', 'sw');
+      const swRow = el('div', 'sw-row');
+      swRow.append(display, startBtn, stopBtn, resetBtn);
+      lab.append(el('span', null, 'Stopky aplikácie'), swRow, warn);
+      wiz.sw.push({ box: lab, display, startBtn, stopBtn, resetBtn, warn });
       const prev = el('button', 'btn', '← Späť');
       prev.type = 'button'; prev.disabled = i === 0;
       prev.addEventListener('click', () => goStep(i - 1));
@@ -1016,7 +1021,6 @@
       if (!wiz.built || $('#practice').hidden || e.altKey || e.ctrlKey || e.metaKey) return;
       if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
       const t = e.target;
-      if (wiz.inputs.includes(t)) return;                          // v poli s časom rozhoduje onWizTimeKey
       if (t.matches && t.matches('input[type=text],input[type=password],select,textarea')) return;
       e.preventDefault();
       goStep(wiz.i + (e.key === 'ArrowRight' ? 1 : -1));
@@ -1026,39 +1030,76 @@
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(wizEqualize);
   }
 
-  // čas je M:SS: jedna číslica minút a dve číslice sekúnd (00 až 59), dvojbodka sa doplní sama
-  function onWizTime(i, input, e) {
-    const digits = input.value.replace(/\D/g, '');
-    const deleting = !!(e && e.inputType && e.inputType.indexOf('delete') === 0);
-    let min = '', sec = '';
-    for (const ch of digits) {
-      if (min === '') min = ch;
-      else if (sec === '') sec = +ch >= 6 ? '0' + ch : ch;        // 6 až 9 nemôže byť desiatka sekúnd, doplní sa 0
-      else if (sec.length === 1) sec += ch;
-    }
-    const v = min === '' ? '' : (sec === '' ? (deleting ? min : min + ':') : min + ':' + sec);
-    if (input.value !== v) input.value = v;
-    const m = /^(\d):([0-5]\d)$/.exec(v);
-    wiz.d[i] = m ? +m[1] * 60 + +m[2] : null;
-    input.classList.remove('invalid');
-    wizSync();
-    if (!deleting && wiz.d[i] != null) setTimeout(() => { if (wiz.i === i) goStep(i + 1); }, 380);   // po zapísaní času ďalšia karta
+  // ----- stopky -----
+  function swElapsed() { return Math.round((Date.now() - wiz.t0) / 1000); }
+
+  function swPaint() {
+    wiz.sw.forEach((x, i) => {
+      const running = wiz.running === i;
+      const val = running ? swElapsed() : wiz.d[i];
+      x.display.textContent = fmtTime(val != null ? val : 0);
+      x.box.classList.toggle('running', running);
+      x.box.classList.toggle('done', !running && wiz.d[i] != null);
+      x.startBtn.hidden = running || wiz.d[i] != null;
+      x.stopBtn.hidden = !running;
+      x.resetBtn.hidden = false;
+    });
   }
 
-  // šípky v poli: vpravo na konci textu = ďalšia karta, vľavo na začiatku = predchádzajúca
-  function onWizTimeKey(i, input, e) {
-    if (e.altKey || e.ctrlKey || e.metaKey) return;
-    if (e.key === 'ArrowRight' && input.selectionStart === input.selectionEnd && input.selectionEnd === input.value.length) { e.preventDefault(); goStep(i + 1); }
-    else if (e.key === 'ArrowLeft' && input.selectionStart === 0 && input.selectionEnd === 0) { e.preventDefault(); goStep(i - 1); }
-    else if (e.key === 'Enter') { e.preventDefault(); goStep(i + 1); }
+  function swStart(i) {
+    if (wiz.running !== -1 || wiz.d[i] != null) return;
+    wiz.running = i;
+    wiz.t0 = Date.now();
+    wiz.timer = setInterval(swPaint, 200);
+    swPaint();
+    wiz.sw[i].stopBtn.focus({ preventScroll: true });
+  }
+
+  function swStop(i) {
+    if (wiz.running !== i) return;
+    clearInterval(wiz.timer);
+    wiz.d[i] = swElapsed();
+    wiz.running = -1;
+    wiz.sw[i].warn.textContent = '';
+    swPaint();
+    wizSync();
+    (wiz.sw[i].resetBtn).focus({ preventScroll: true });
+  }
+
+  function swReset(i) {
+    if (wiz.running === i) { clearInterval(wiz.timer); wiz.running = -1; }
+    wiz.d[i] = null;
+    wiz.sw[i].warn.textContent = '';
+    swPaint();
+    wizSync();
+    wiz.sw[i].startBtn.focus({ preventScroll: true });
   }
 
   function goStep(n) {
     if (!wiz.built) return;
-    wiz.i = Math.max(0, Math.min(5, n));
+    const target = Math.max(0, Math.min(5, n));
+    if (wiz.running !== -1 && target !== wiz.i) {                  // beží stopka: najprv ju treba zastaviť
+      const x = wiz.sw[wiz.running];
+      x.warn.textContent = 'Najprv zastav stopky.';
+      x.box.classList.remove('nudge');
+      void x.box.offsetWidth;
+      x.box.classList.add('nudge');
+      clearTimeout(x.warnTimer);
+      x.warnTimer = setTimeout(() => { x.warn.textContent = ''; }, 2500);
+      return;
+    }
+    wiz.i = target;
     wizSync();
     wiz.nav.scrollIntoView({ block: 'start' });
-    if (wiz.i < 5) wiz.inputs[wiz.i].focus({ preventScroll: true });
+    wizFocus();
+  }
+
+  // kurzor na tlačidlo stopiek aktuálnej karty (medzerník alebo Enter ich zapne / zastaví)
+  function wizFocus() {
+    if (wiz.i >= 5) return;
+    const x = wiz.sw[wiz.i];
+    const b = !x.startBtn.hidden ? x.startBtn : (!x.stopBtn.hidden ? x.stopBtn : x.resetBtn);
+    b.focus({ preventScroll: true });
   }
 
   // všetky karty majú rovnakú výšku (podľa najvyššej), takže tlačidlá dole neskáču hore-dole
@@ -1079,6 +1120,7 @@
   function wizSync() {
     if (!wiz.built) return;
     wiz.secs.forEach((s, i) => { s.hidden = wiz.i !== i; });
+    swPaint();
     wiz.pills.forEach((b, i) => {
       b.classList.toggle('current', i === wiz.i);
       const has = i < 5 ? wiz.d[i] != null : wizAll();
@@ -1094,9 +1136,10 @@
   }
 
   function wizReset() {
+    clearInterval(wiz.timer);
+    wiz.running = -1;
     wiz.d = [null, null, null, null, null];
     wiz.i = 0;
-    wiz.inputs.forEach((inp) => { inp.value = ''; inp.classList.remove('invalid'); });
     checks.forEach((c) => { c.checked = false; });                 // zaškrtnuté úlohy sa vynulujú
     updateProgress(false);
     wizSync();

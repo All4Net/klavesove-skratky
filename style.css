@@ -867,3 +867,21 @@ body[data-standalone="true"] #practiceOfficial .meter-total:last-child { margin-
 .guide b { color: var(--blush); font-weight: 700; }
 @media (max-width: 900px) { .guide { grid-template-columns: 1fr; } }
 @media (max-height: 1100px) { .guide { margin-bottom: 10px; } .guide li { padding: 9px 14px; } }
+
+/* ---------- stopky v pätičke kroku ---------- */
+.sw { display: grid; gap: 6px; }
+.sw > span { font-size: .78rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: rgba(255, 255, 255, .82); }
+.sw-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.sw-time { min-width: 6.4ch; padding: 6px 18px; text-align: center; border-radius: 999px; font-family: var(--mono); font-size: 1.7rem; font-weight: 800; font-variant-numeric: tabular-nums; background: rgba(255, 255, 255, .12); border: 1px solid rgba(255, 255, 255, .42); }
+.sw .btn { padding: 10px 22px; border-radius: 999px; }
+.btn.stop { background: linear-gradient(135deg, #e8628f, #b02a5f); border-color: rgba(255, 255, 255, .55); color: #fff; }
+.btn.stop:hover:not([disabled]) { background: linear-gradient(135deg, #f0759f, #c0346c); }
+.sw.running .sw-time { border-color: #6ee7b7; color: #d4fbe8; box-shadow: 0 0 0 4px rgba(110, 231, 183, .22); }
+.sw.done .sw-time { border-color: #6ee7b7; color: #6ee7b7; }
+.sw-warn { min-height: 1.1em; font-size: .85rem; font-weight: 700; color: #ffd0e2; }
+.sw.nudge .sw-time { animation: nudge .4s ease; }
+@media (max-height: 1100px) {
+  .sw-time { font-size: 1.4rem; padding: 4px 16px; }
+  .sw .btn { padding: 8px 18px; }
+}
+@media (max-width: 560px) { .sw-time { font-size: 1.3rem; } }
