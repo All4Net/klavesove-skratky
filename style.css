@@ -895,3 +895,11 @@ body[data-standalone="true"] #practiceOfficial .meter-total:last-child { margin-
 .ver-switch .vs-sub { font-weight: 500; opacity: .85; }
 @media (max-width: 1100px) { .ver-switch .vs-sub { display: none; } }
 @media (max-width: 560px) { .ver-switch a { padding: 6px 11px; font-size: .8rem; } .top-right .who-chip { display: none; } }
+
+/* hlavička sa musí zmestiť aj pri užších oknách (5 položiek menu + prepínač + meno) */
+.topbar-inner { grid-template-columns: auto minmax(0, 1fr) auto; }
+.topbar .crumbs { justify-self: center; max-width: 100%; }
+.top-right { min-width: 0; }
+.top-right .who-chip { max-width: 230px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (max-width: 1420px) { .ver-switch .vs-sub { display: none; } .topbar .crumb { padding-left: 16px; padding-right: 16px; } }
+@media (max-width: 1180px) { .topbar-inner { gap: 10px; } .topbar .crumb { padding: 8px 11px; font-size: .88rem; } .topbar .brand { padding: 5px 12px; } }
