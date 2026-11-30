@@ -1,0 +1,554 @@
+<!doctype html>
+<html lang="sk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Klávesové skratky – Dlhšia verzia</title>
+  <meta name="theme-color" content="#ffffff" />
+  <link rel="stylesheet" href="style.css?v=1796026142" />
+</head>
+<body>
+  <div class="scene" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="https://www.mojesidlo.sk" target="_blank" rel="noopener" aria-label="MojeSidlo.sk">
+        <img class="logo" src="logo.jpg" width="450" height="89" alt="MojeSidlo.sk" />
+      </a>
+      <nav id="crumbs" class="crumbs" aria-label="Menu">
+        <button class="crumb" data-step="home" type="button"><span class="lbl">Domov</span></button>
+        <button class="crumb" data-step="shortcuts" type="button"><span class="lbl">Skratky</span></button>
+        <button class="crumb" data-step="quiz" type="button"><span class="lbl">Kvíz</span></button>
+        <button class="crumb" data-step="practice" type="button"><span class="lbl">Praktický test</span></button>
+        <button class="crumb" data-step="finaltest" type="button"><span class="lbl">Záverečný test</span></button>
+      </nav>
+      <div class="top-right">
+        <nav class="ver-switch" aria-label="Verzia testu"><a href="../">Krátka<span class="vs-sub"> · 5 min</span></a><a class="on" href="./" aria-current="page">Dlhšia<span class="vs-sub"> · 3 kroky</span></a></nav>
+        <button id="whoChip" class="who-chip" type="button" data-step="home" hidden></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ÚVODNÁ OBRAZOVKA -->
+    <section id="home" class="view home">
+      <div class="home-hero glass">
+        <div class="home-copy">
+          <span class="eyebrow">Školenie zamestnancov · Dlhšia verzia</span>
+          <h1>Klávesové <em>skratky</em></h1>
+          <p class="home-lead">Nauč sa ich, otestuj sa a pracuj každý deň rýchlejšie.</p>
+          <div class="mode-switch" id="modeSwitch" role="group" aria-label="Režim">
+            <button type="button" class="mode-btn active" data-mode="practice"><b>Cvičný režim</b><small>Bez mena, nič sa nezapisuje</small></button>
+            <button type="button" class="mode-btn" data-mode="official"><b>Na ostro</b><small>Výsledky idú do tabuľky</small></button>
+          </div>
+          <div class="who">
+            <label class="field" id="whoField">
+              <span>Kto si?</span>
+              <select id="empSelect" hidden></select>
+              <input type="text" id="empText" placeholder="Meno a priezvisko" autocomplete="off" hidden />
+            </label>
+            <button id="goNext" class="btn cta" type="button"><span class="cta-label">Začať</span> <svg class="icon" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          </div>
+          <p class="who-status" id="whoStatus"></p>
+        </div>
+        <div class="home-art" aria-hidden="true">
+          <kbd class="k1">Ctrl</kbd><kbd class="k2">C</kbd><kbd class="k3">V</kbd><kbd class="k4">Alt</kbd><kbd class="k5">Tab</kbd>
+        </div>
+      </div>
+      <div class="steps-grid">
+      <button class="step-card" data-step="shortcuts" type="button"><span class="num"><span>i</span></span><span class="t">Prehľad skratiek</span><span class="sub"></span><svg class="card-art" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="30" width="108" height="62" rx="10"/><path d="M20 46h8M36 46h8M52 46h8M68 46h8M84 46h8M100 46h2M20 60h8M36 60h8M52 60h8M68 60h8M84 60h18M30 76h60"/></svg></button>
+      <button class="step-card" data-step="quiz" type="button"><span class="num"><span>1</span></span><span class="t">Testovací kvíz</span><span class="sub"></span><svg class="card-art" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="22" y="14" width="76" height="92" rx="10"/><path d="M38 40h44M38 58h44M38 76h26"/><path d="M70 88l8 8 16-18"/></svg></button>
+      <button class="step-card" data-step="practice" type="button"><span class="num"><span>2</span></span><span class="t">Praktický test</span><span class="sub"></span><svg class="card-art" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="60" cy="68" r="38"/><path d="M52 18h16M60 18v12M60 68V46M60 68l16 10M92 34l8-8"/><path d="M60 36v4M92 68h-4M60 100v-4M28 68h4"/></svg></button>
+      <button class="step-card" data-step="finaltest" type="button"><span class="num"><span>3</span></span><span class="t">Záverečný test</span><span class="sub"></span><svg class="card-art" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M60 12l14 28 31 4-22 22 5 31-28-15-28 15 5-31-22-22 31-4z"/></svg></button>
+      </div>
+    </section>
+
+    <!-- 1 PREHĽAD SKRATIEK -->
+    <section id="shortcuts" class="view" hidden>
+      <header class="view-head">
+        <h2>Prehľad skratiek</h2>
+        <p>Vyber aplikáciu alebo hľadaj skratku či akciu.</p>
+      </header>
+      <div class="sc-toolbar">
+        <label class="search">
+          <svg class="icon" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+          <input type="text" id="scSearch" placeholder="Hľadaj skratku alebo akciu…" autocomplete="off" aria-label="Hľadať v skratkách" />
+        </label>
+        <button class="btn" id="scPrint" type="button"><svg class="icon" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 18H4a1 1 0 01-1-1v-6a2 2 0 012-2h14a2 2 0 012 2v6a1 1 0 01-1 1h-2"/><rect x="6" y="14" width="12" height="7"/></svg> Vytlačiť ťahák</button>
+        <a class="btn" target="_blank" rel="noopener" href="https://wiki.all4net.sk/books/ako-pracujeme/page/klavesove-skratky">
+          <svg class="icon" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M4 4h12a4 4 0 014 4v12H8a4 4 0 01-4-4z"/><path d="M8 8h8M8 12h8"/></svg> Interná wiki
+        </a>
+      </div>
+      <div class="chips-row" id="scChips"></div>
+
+      <div class="sc-all" id="scAll">
+        
+        
+        <div class="app-group glass">
+          <h4>🌐 Prehliadač Firefox</h4>
+          <div class="sc-grid">
+            <div><strong>Skratka</strong></div><div><strong>Akcia</strong></div>
+            <div><code>Ctrl + T</code></div><div>Vytvoriť nový tab</div>
+            <div><code>Ctrl + W</code></div><div>Zavrieť aktuálny tab</div>
+            <div><code>Ctrl + Shift + T</code></div><div>Otvoriť posledný zavretý tab</div>
+            <div><code>Ctrl + L</code></div><div>Zadať URL adresu</div>
+            <div><code>Ctrl + E</code></div><div>Vyhľadávať v Googli</div>
+            <div><code>Ctrl + Tab</code></div><div>Presunúť sa na tab vpravo</div>
+            <div><code>Ctrl + Shift + Tab</code></div><div>Presunúť sa na tab vľavo</div>
+            <div><code>Ctrl + číslo (1-8)</code></div><div>Otvoriť konkrétny tab podľa poradia</div>
+            <div><code>Ctrl + 9</code></div><div>Otvoriť posledný tab</div>
+            <div><code>Win + ↑</code></div><div>Maximalizovať okno</div>
+            <div><code>Win + ↓</code></div><div>Zmenšiť okno</div>
+            <div><code>Ctrl + J</code></div><div>Otvoriť stiahnuté súbory</div>
+            <div><code>Ctrl + koliesko myšky</code></div><div>Priblíženie/oddialenie webovej stránky</div>
+            <div><code>Ctrl + F</code></div><div>Vyhľadávanie na webovej stránke</div>
+            <div><code>F5</code></div><div>Obnoviť stránku</div>
+            <div><code>Ctrl + F5</code></div><div>Vykonať tvrdý refresh stránky</div>
+            <div><code>Ctrl + Shift + S</code></div><div>Urobiť printscreen</div>
+            <div><code>Ctrl + I</code></div><div>Zobraziť info o schránke</div>
+            <div><code>Ctrl + U</code></div><div>Zobraziť zdrojový kód stránky</div>
+            <div><code>Tab</code></div><div>Presunúť sa na ďalší interaktívny prvok</div>
+            <div><code>Shift + Tab</code></div><div>Presunúť sa na predchádzajúci interaktívny prvok</div>
+          </div>
+        </div>
+
+        <div class="app-group glass">
+          <h4>🪟 Windows</h4>
+          <div class="sc-grid">
+            <div><strong>Skratka</strong></div><div><strong>Akcia</strong></div>
+            <div><code>Ctrl + C</code></div><div>Kopírovať vybratú položku</div>
+            <div><code>Ctrl + V</code></div><div>Prilepiť vybratú položku</div>
+            <div><code>Ctrl + X</code></div><div>Vystrihnúť vybratú položku</div>
+            <div><code>Alt + F4</code></div><div>Zatvoriť aktívnu položku/aplikáciu</div>
+            <div><code>Win + V</code></div><div>Otvoriť schránku (Clipboard)*</div>
+            <div><code>Alt + Tab</code></div><div>Presunúť sa medzi otvorenými programami</div>
+            <div><code>Home</code></div><div>Presunúť sa na začiatok</div>
+            <div><code>End</code></div><div>Presunúť sa na koniec</div>
+            <div><code>Ctrl + Shift + Šípka</code></div><div>Označiť celé slová</div>
+            <div><code>Ctrl + A</code></div><div>Vybrať všetky položky v dokumente/okne</div>
+            <div><code>Ctrl + →</code></div><div>Presunúť kurzor na začiatok ďalšieho slova</div>
+            <div><code>Ctrl + ←</code></div><div>Presunúť kurzor na začiatok predošlého slova</div>
+            <div><code>Win + Shift + S</code></div><div>Urobiť printscreen</div>
+            <div><code>Ctrl + Z</code></div><div>Vrátiť poslednú akciu/krok späť</div>
+            <div><code>Win + M</code></div><div>Minimalizovať všetky okná</div>
+            <div><code>Win + Shift + M</code></div><div>Vrátiť minimalizované okná späť</div>
+            <div><code>Win + L</code></div><div>Zamknúť počítač</div>
+          </div>
+        </div>
+
+        <div class="app-group glass">
+          <h4>📁 Total Commander</h4>
+          <div class="sc-grid">
+            <div><strong>Skratka</strong></div><div><strong>Akcia</strong></div>
+            <div><code>F4</code></div><div>Zobraziť textový súbor</div>
+            <div><code>Shift + F4</code></div><div>Vytvoriť nový súbor</div>
+            <div><code>F5</code></div><div>Kopírovať</div>
+            <div><code>F6</code></div><div>Presunúť</div>
+            <div><code>Shift + F6</code></div><div>Premenovať</div>
+            <div><code>Shift + F6 (2×)</code></div><div>Premenovať so zachovaním prípony*</div>
+            <div><code>F7</code></div><div>Vytvoriť nový adresár</div>
+            <div><code>Alt + F7</code></div><div>Vyhľadávať</div>
+            <div><code>Ctrl + M</code></div><div>Hromadne premenovať súbory</div>
+            <div><code>Delete</code></div><div>Mazať</div>
+            <div><code>Space</code></div><div>Zobraziť veľkosť adresára</div>
+            <div><code>Alt + F5</code></div><div>Zipovať súbory</div>
+            <div><code>Insert</code></div><div>Označiť položku</div>
+            <div><code>Shift + ↑/↓</code></div><div>Označiť viacero položiek postupne</div>
+            <div><code>+ (plus)</code></div><div>Označiť hromadne</div>
+            <div><code>- (mínus)</code></div><div>Odznačiť hromadne</div>
+            <div><code>End</code></div><div>Presunúť sa na posledný súbor v zozname</div>
+            <div><code>Home</code></div><div>Presunúť sa na prvý súbor v zozname</div>
+            <div><code>Tab</code></div><div>Prepnúť medzi ľavým a pravým panelom</div>
+          </div>
+        </div>
+
+        <div class="app-group glass">
+          <h4>📊 Excel</h4>
+          <div class="sc-grid">
+            <div><strong>Skratka</strong></div><div><strong>Akcia</strong></div>
+            <div><code>Ctrl + A</code></div><div>Označiť celú tabuľku</div>
+            <div><code>Ctrl + myš (ľavé tlačidlo)</code></div><div>Označiť neprilehlé bunky</div>
+            <div><code>Ctrl + Shift + šípky</code></div><div>Označiť vyplnené bunky</div>
+            <div><code>Ctrl + Page down</code></div><div>Presunúť sa na ďalší hárok</div>
+            <div><code>Ctrl + Page up</code></div><div>Presunúť sa na predchádzajúci hárok</div>
+            <div><code>Ctrl + šípky</code></div><div>Presunúť sa na koniec/začiatok riadka/stĺpca</div>
+            <div><code>Ctrl + B</code></div><div>Nastaviť tučné písmo</div>
+            <div><code>Ctrl + I</code></div><div>Nastaviť kurzívu</div>
+            <div><code>Ctrl + U</code></div><div>Pridať podčiarknutie</div>
+            <div><code>Alt + Enter</code></div><div>Zalomiť text v bunke</div>
+            <div><code>F2</code></div><div>Upraviť hodnotu v bunke</div>
+            <div><code>Alt + =</code></div><div>Aktivovať funkciu SUM</div>
+            <div><code>Ctrl + plus</code></div><div>Pridať stĺpec/riadok</div>
+            <div><code>Ctrl + mínus</code></div><div>Odstrániť stĺpec/riadok</div>
+            <div><code>Ctrl + S</code></div><div>Uložiť dokument</div>
+            <div><code>Ctrl + F</code></div><div>Otvoriť dialógové okno Nájsť a nahradiť</div>
+            <div><code>Ctrl + K</code></div><div>Vytvoriť hypertextové prepojenie</div>
+            <div><code>Ctrl + N</code></div><div>Vytvoriť nový prázdny zošit</div>
+            <div><code>Ctrl + P</code></div><div>Otvoriť možnosť Tlačiť</div>
+          </div>
+        </div>
+
+        <div class="app-group glass">
+          <h4>🎫 Ladesk</h4>
+          <div class="sc-grid">
+            <div><strong>Skratka</strong></div><div><strong>Akcia</strong></div>
+            <div><code>Ctrl + E</code></div><div>Vyriešiť ticket</div>
+            <div><code>Ctrl + Q</code></div><div>Zatvoriť okno ticketu</div>
+            <div><code>Ctrl + S</code></div><div>Odoslať správu</div>
+            <div><code>Ctrl + O</code></div><div>Odložiť správu</div>
+            <div><code>Ctrl + Space</code></div><div>Zobraziť ťaháky</div>
+            <div><code>Ctrl + ľavý klik</code></div><div>Otvoriť ticket na pozadí*</div>
+            <div><code>Ctrl + ↑</code></div><div>Prechádzať cez otvorené karty ticketov doprava</div>
+            <div><code>Ctrl + ↓</code></div><div>Prechádzať cez otvorené karty ticketov doľava</div>
+            <div><code>Alt + H</code></div><div>Otvoriť nápovedu skratiek</div>
+            <div><code>Ctrl + Shift + D</code></div><div>Pridanie flagu/značky danému ticketu</div>
+            <div><code>Ctrl + Shift + X</code></div><div>Preradenie ticketu inému kolegovi</div>
+            <div><code>Ctrl + H</code></div><div>Pridanie poznámky ku ticketu</div>
+            <div><code>Ctrl + Shift + Enter</code></div><div>Odpovedať na ticket</div>
+          </div>
+        </div>
+      </div>
+      </div>
+      <p class="sc-empty" id="scEmpty" hidden>Nič sa nenašlo. Skús iné slovo.</p>
+    </section>
+
+    <!-- 2 KVÍZ -->
+    <section id="quiz" class="view" hidden>
+      <header class="view-head">
+        <h2>Testovací kvíz</h2>
+        <p>20 otázok na 3 minúty. Na splnenie treba 100&nbsp;%.</p>
+      </header>
+      <div class="panel">
+        <div class="notice">
+          <svg class="icon" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M12 9v4m0 4h.01M10.3 3.9L2.4 18a2 2 0 001.7 3h15.8a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/></svg>
+          <div><strong>Dôležité:</strong> Pri každej otázke si pozorne prečítaj, z ktorého programu/aplikácie má byť požadovaná klávesová skratka.</div>
+        </div>
+
+        <div class="quiz-top">
+          <p class="small mode-info" id="qModeInfo"></p>
+        </div>
+        <div id="qNameOverlay" class="field-hint" hidden>
+          <span>Najprv si na úvodnej obrazovke vyber svoje meno.</span>
+          <button class="btn" data-step="home" type="button">Vybrať meno</button>
+        </div>
+
+        <div class="chips">
+          <div class="chip">Otázka <b class="counter" id="qNum">1</b>/<b class="counter" id="qTotal">20</b></div>
+          <div class="chip">Čas <b class="counter" id="qTime">3:00</b></div>
+          <div class="chip ok">Správne <b class="counter" id="qScore">0</b></div>
+          <div class="chip bad">Nesprávne <b class="counter" id="qWrong">0</b></div>
+        </div>
+
+        <div class="timebar"><div id="qTimeFill" class="timefill good"></div></div>
+        <div class="dots" id="qDots" aria-label="Prehľad otázok"></div>
+
+        <div class="qcard">
+          <div class="pills">
+            <span class="area-pill">Oblasť: <span id="qArea">Windows</span></span>
+            <span class="mode-pill" id="qModePill">Cvičný</span>
+          </div>
+          <h3 class="qtext" id="qText">Kopírovať vybratú položku</h3>
+          <div class="options" id="qOptions"></div>
+        </div>
+
+        <div class="quiz-nav">
+          <button id="qPrev" class="btn" type="button"><svg class="icon" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M15 19l-7-7 7-7"/></svg> Predchádzajúca</button>
+          <button id="qNext" class="btn" type="button">Ďalšia <svg class="icon" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+          <span class="grow"></span>
+          <button id="qReset" class="btn ghost" type="button"><svg class="icon" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M4 4v5h.6m15.4 2A8 8 0 004.6 9M4.6 9H9m11 11v-5h-.6m0 0a8 8 0 01-15.4-2m15.4 2H15"/></svg> Reset kvízu</button>
+        </div>
+
+        <div id="qResult" class="result" hidden aria-live="polite"></div>
+        <a id="dl" hidden></a>
+      </div>
+    </section>
+
+    <!-- 3 PRAKTICKÝ TEST -->
+    <section id="practice" class="view" hidden>
+      <header class="view-head">
+        <h2>Praktický test</h2>
+        <p>Reálne úlohy v aplikáciách, cieľ pod 8 minút. Cvičiť môžeš kedykoľvek, meranie na ostro robí školiteľ.</p>
+      </header>
+      <div class="panel flat">
+        <div id="practiceOfficial" class="official"></div>
+
+        <div class="practice-controls">
+          <button id="toggleHints" class="btn" type="button">
+            <svg class="icon" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>
+            <span class="lbl">Zobraziť nápovedy (skratky)</span>
+          </button>
+          <div class="stopwatch" data-goal="480"></div>
+          <button id="practiceReset" class="btn ghost" type="button">Vynulovať úlohy</button>
+        </div>
+
+      <div class="section" id="p1">
+        <h3>1) Windows (Poznámkový blok)</h3>
+        <div class="small progress">Splnené: <b id="p1done">0</b> / <span id="p1total">0</span></div>
+        <ul class="tasks">
+          <li class="task-item" data-shortcuts="Win → notepad → Enter">
+            <input type="checkbox" class="chk" />
+            <div>Otvoriť Poznámkový blok.</div>
+            <span class="hint"></span>
+          </li>
+          <li class="task-item" data-shortcuts="">
+            <input type="checkbox" class="chk" />
+            <div>Napíš vety „Práve sa testujem na klávesové skratky. Dúfam, že ich všetky viem.".</div>
+            <span class="hint"></span>
+          </li>
+          <li class="task-item" data-shortcuts="Ctrl + Shift + ➡️ → Ctrl + X">
+            <input type="checkbox" class="chk" />
+            <div>Označ celú prvú vetu a vystrihni ju.</div>
+            <span class="hint"></span>
+          </li>
+          <li class="task-item" data-shortcuts="Ctrl + V → Enter → Ctrl + V">
+            <input type="checkbox" class="chk" />
+            <div>Vystrihnutú vetu vlož za druhú vetu.</div>
+            <span class="hint"></span>
+          </li>
+          <li class="task-item" data-shortcuts="Home → Ctrl + Shift + ➡️ → Delete">
+            <input type="checkbox" class="chk" />
+            <div>V oboch vetách odstráň prvé slovo.</div>
+            <span class="hint"></span>
+          </li>
+          <li class="task-item" data-shortcuts="Ctrl + A → Ctrl + C → Alt + Tab → Ctrl + L → Ctrl + V → Enter">
+            <input type="checkbox" class="chk" />
+            <div>Označ a skopíruj obe vety, prepni sa do prehliadača, prejdi do adresného riadku a vetu vlož a potvrď vyhľadávanie.</div>
+            <span class="hint"></span>
+          </li>
+          <li class="task-item" data-shortcuts="Ctrl + P → ESC → Ctrl + A → Delete">
+            <input type="checkbox" class="chk" />
+            <div>V Poznámkovom bloku skús vytlačiť otvorený list (stačí otvoriť dialógové okno ukážka pred tlačou). Zavri ho. Následne označ všetko v dokumente a vymaž.</div>
+            <span class="hint"></span>
+          </li>
+          <li class="task-item" data-shortcuts="Win + Shift + S → Alt + F4">
+            <input type="checkbox" class="chk" />
+            <div>Urob printscreen obrazovky okna Poznámkového bloku a potom aplikáciu zavri bez ukladania.</div>
+            <span class="hint"></span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="section" id="p2">
+        <h3>2) Total Commander</h3>
+        <div class="small progress">Splnené: <b id="p2done">0</b> / <span id="p2total">0</span></div>
+        <ul class="tasks">
+          <li class="task-item" data-shortcuts="F7">
+            <input type="checkbox" class="chk" />
+            <div>Prejdi na C:\ a vytvor priečinok Testovanie.</div>
+            <span class="hint"></span>
+          </li>
+          <li class="task-item" data-shortcuts="Shift + F4">
+            <input type="checkbox" class="chk" />
+            <div>V priečinku Testovanie vytvor textový súbor ulož ako "Skúška_testovania.txt" a napíš do súboru svoje celé meno .</div>
+            <span class="hint"></span>
+          </li>
+          <li class="task-item" data-shortcuts="Shift + F6">
+            <input type="checkbox" class="chk" />
+            <div>Premenuj súbor tak, aby sa volal "koniec_testovania.txt".</div>
+            <span class="hint"></span>
+          </li>
+          <li class="task-item" data-shortcuts="F5">
+            <input type="checkbox" class="chk" />
+            <div>Skopíruj súbor do druhého panela (napr. do <code>C:\-= Download =-</code>).</div>
+            <span class="hint"></span>
+          </li>
+          <li class="task-item" data-shortcuts="Delete, TAB ">
+            <input type="checkbox" class="chk" />
+            <div>Vymaž pôvodný priečinok "Testovanie" na disku C:\ a na druhom panely vymaž textový súbor "koniec_testovania.txt".</div>
+            <span class="hint"></span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="section" id="p3">
+        <h3>3) Webový prehliadač</h3>
+        <div class="small progress">Splnené: <b id="p3done">0</b> / <span id="p3total">0</span></div>
+        <ul class="tasks">
+          <li class="task-item" data-shortcuts="Ctrl + L; Enter">
+            <input type="checkbox" class="chk" />
+            <div>Otvor stránku MojeSidlo.sk.</div>
+            <span class="hint"></span>
+          </li>
+          <li class="task-item" data-shortcuts="Ctrl + T; Ctrl + L; Enter">
+            <input type="checkbox" class="chk" />
+            <div>V novom tabe otvor orsr.sk a vyhľadaj firmu All4Net s.r.o..</div>
+            <span class="hint"></span>
+          </li>
+          <li class="task-item" data-shortcuts="Ctrl + C; Ctrl + E; Enter">
+            <input type="checkbox" class="chk" />
+            <div>Skopíruj IČO firmy a v rovnakom tabe vyhľadaj cez google dané IČO na finstat.sk.</div>
+            <span class="hint"></span>
+          </li>
+          <li class="task-item" data-shortcuts="Ctrl + Tab; Ctrl + Shift + Tab">
+            <input type="checkbox" class="chk" />
+            <div>Preklikni na detail firmy a potom sa vráť na kartu s MojeSidlo.sk.</div>
+            <span class="hint"></span>
+          </li>
+          <li class="task-item" data-shortcuts="Ctrl + F; Ctrl + C; Ctrl + E; Ctrl + V; Enter">
+            <input type="checkbox" class="chk" />
+            <div>Nájdi a skopíruj nadpis „Online evidencia doručenej pošty" a daj ho vyhľadať na Google.</div>
+            <span class="hint"></span>
+          </li>
+          <li class="task-item" data-shortcuts="Win + M; Win + Shift + M; Ctrl + W">
+            <input type="checkbox" class="chk" />
+            <div>Minimalizuj prehliadač, potom ho maximalizuj na celú obrazovku a nakoniec zruš všetky karty v prehlidači okrem testu.</div>
+            <span class="hint"></span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="section" id="p4">
+        <h3>4) Excel</h3>
+        <div class="small progress">Splnené: <b id="p4done">0</b> / <span id="p4total">0</span></div>
+        <ul class="tasks">
+          <li class="task-item" data-shortcuts="Ctrl + B">
+            <input type="checkbox" class="chk" />
+            <div>Do A1 napíš slovo „Nadpis" a ztučni ho.</div>
+            <span class="hint"></span>
+          </li>
+          <li class="task-item" data-shortcuts="Alt + =">
+            <input type="checkbox" class="chk" />
+            <div>V A2:A6 maj čísla od 1 do 5 a do bunky A7 automaticky spočítaj A2:A6.</div>
+            <span class="hint"></span>
+          </li>
+          <li class="task-item" data-shortcuts="Ctrl + plus">
+            <input type="checkbox" class="chk" />
+            <div>Nad riadok 3 vlož prázdny riadok.</div>
+            <span class="hint"></span>
+          </li>
+          <li class="task-item" data-shortcuts="Ctrl + K">
+            <input type="checkbox" class="chk" />
+            <div>Do B1 vlož hypertextový odkaz na mojesidlo.sk.</div>
+            <span class="hint"></span>
+          </li>
+          <li class="task-item" data-shortcuts="Ctrl + F; Delete">
+            <input type="checkbox" class="chk" />
+            <div>Vyhľadaj číslo 5 v stĺpci A a vymaž ho.</div>
+            <span class="hint"></span>
+          </li>
+          <li class="task-item" data-shortcuts="Ctrl + P">
+            <input type="checkbox" class="chk" />
+            <div>Otvor náhľad tlače.</div>
+            <span class="hint"></span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="section" id="p5">
+        <h3>5) Ladesk</h3>
+        <div class="small progress">Splnené: <b id="p5done">0</b> / <span id="p5total">0</span></div>
+        <ul class="tasks">
+          <li class="task-item" data-shortcuts="">
+            <input type="checkbox" class="chk" />
+            <div>Otvor si dva tickety v Ladesku z tvojej e-mailovej schránky.</div>
+            <span class="hint"></span>
+          </li>
+          <li class="task-item" data-shortcuts="Ctrl + Shift + D">
+            <input type="checkbox" class="chk" />
+            <div>Jeden ticket označ značkou/flagou "Brigada".</div>
+            <span class="hint"></span>
+          </li>
+          <li class="task-item" data-shortcuts="Ctrl + Shift + Enter;Ctrl + Space">
+            <input type="checkbox" class="chk" />
+            <div>Otvor odpovedanie na ticket a zobraz ťaháky v Ladesku.</div>
+            <span class="hint"></span>
+          </li>
+           <li class="task-item" data-shortcuts="Ctrl + Shift + D">
+            <input type="checkbox" class="chk" />
+            <div>Odstráň značku/flagu "Brigada" z otvoreného ticektu.</div>
+            <span class="hint"></span>
+          </li>
+          <li class="task-item" data-shortcuts="Ctrl + ⬆️; Ctrl + ⬇️">
+            <input type="checkbox" class="chk" />
+            <div>Prechádzaj medzi otvorenými kartami ticketov (doprava a doľava).</div>
+            <span class="hint"></span>
+          </li>
+          <li class="task-item" data-shortcuts="Alt + H">
+            <input type="checkbox" class="chk" />
+            <div>Zobraz nápovedu klávesových skratiek v Ladesku.</div>
+            <span class="hint"></span>
+          </li>
+          <li class="task-item" data-shortcuts="Ctrl + Q">
+            <input type="checkbox" class="chk" />
+            <div>Zatvor okno aktuálneho ticketu.</div>
+            <span class="hint"></span>
+          </li>
+        </ul>
+      </div>
+      </div>
+    </section>
+
+    <!-- 4 ZÁVEREČNÝ TEST -->
+    <section id="finaltest" class="view" hidden>
+      <header class="view-head">
+        <h2>Záverečný test</h2>
+        <p>Robí sa spoločne so školiteľom. Odomkne sa po splnení praktického testu pod 8 minút.</p>
+      </header>
+      <div class="panel flat">
+        <div id="finalGate" class="official"></div>
+        <div id="taskBody" hidden>
+          <div class="stopwatch" data-goal="540"></div>
+    <h3>Total Commander</h3>
+    <ol>
+      <li>Prejdi na ľavý panel a na disku C:\ a vytvor priečinok "Testovanie".</li>
+      <li>V priečinku Testovanie vytvor dva textové súbory - prvý ulož ako "Záverečné_testovanie.txt" a napíš do súboru "pondelok-piatok".</li>
+      <li>Druhý ulož ako "doplnok.txt" a napíš do súboru "test".</li>
+      <li>Premenuj prvý súbor tak, aby sa volal "koniec_testovania.txt".</li>
+      <li>Presuň sa do pravého panelu a vytvor priečinok na disk C:\ a pomenuj ho "Skúška".</li>
+    <li>Oba textové súbory z ľavého panela prekopíruj do vytvoreného priečinka "Skúška" (panel vpravo).</li>
+      <li>Vymaž pôvodný priečinok "Testovanie" na disku C:\ a na druhom panely vymaž priečinok "Skúška".</li>
+    </ol>
+
+    <h3>Microsoft Word</h3>
+    <ol>
+      <li>Otvor Microsoft Word.</li>
+      <li>Napíš vetu: Ráno som vstal skoro, pretože som mal dôležitý deň.</li>
+      <li>Vymaž prvé a posledné slovo vo vete.</li>
+      <li>Prvú časť vety vystrihni a vlož ju za druhú časť vety.</li>
+      <li>Skopíruj celú vetu a vlož ju do adresného riadku v prehliadači.</li>
+      <li>Vráť sa do Wordu a urob printscreen obrazovky okna Wordu a  vlož ju do dokumentu.</li>
+      <li>Otvor dialógové okno ukážka pred tlačou, dokument ale nevytlačíme. Následnej aplikáciu zatvor bez uloženia. </li>
+    </ol>
+
+<h3>Ladesk</h3>
+    <ol>
+      <li>Otvor si dva tickety v Ladesku z tvojej e-mailovej schránky.</li>
+      <li>Jeden ticket označ značkou/flagou "CZ Brigádnici".</li>
+      <li>Otvor odpovedanie na ticket a zobraz ťaháky v Ladesku.</li>
+      <li>Pridaj do ticketu poznámku "test".</li>
+      <li>Prechádzaj medzi otvorenými kartami ticketov (doprava a doľava).</li>
+      <li>Odstráň značku/flagu "CZ Brigádnici" z otvoreného ticketu.</li>
+      <li>Odlož ticket o hodinu neskôr s poznámkou"test".</li>
+      <li>Zatvor okno aktuálneho ticketu.</li>
+    </ol>
+
+    <h3>Excel</h3>
+    <ol>
+      <li>Do B1 napíš slovo „Testovanie" a ztučni ho a použi kurzivu.</li>
+      <li>Do bunky A14 vlož hypertextový odkaz na google.sk.</li>
+      <li>V B2:B7 maj čísla od 10 do 15 a do bunky B8 automaticky spočítaj bunky B2:B7.</li>
+      <li>Otvor náhľad tlače. Zavri okno náhľadu.</li>
+      <li>Vlož nový stĺpec A.</li>
+      <li>Vyhľadaj číslo 14 v dokumente a vymaž ho.</li>
+      <li>Vymaž všetky údaje v dokumente.</li>
+      <li>Zavri Excel bez uloženia.</li>
+    </ol>
+
+    <h3>Prehliadač - Mozilla Firefox</h3>
+    <ol>
+      <li>Otvor stránku MojeSidlo.cz a v záložke kontakt si skopíruj IČO firmy.</li>
+      <li>V novom tabe vyhľadaj pomocou google stránku český obchodní rejstřík. Otvor webovú stránku a vlož IČO do vyhľadávača a vyhľadaj firmu.</li>
+      <li>Vráť sa na kartu s MojeSidlo.cz a preklikni sa na "Galéria". Otvor prvú fotku v novom tabe a ulož ju do stihnutých súborov a otvor posledné sťahované súbory v prehliadači.</li>
+      <li>Minimalizuj prehliadač, potom ho maximalizuj na celú obrazovku a nakoniec zruš všetky karty v prehliadači okrem testu.</li>
+    </ol>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="config.js?v=1796026142"></script>
+  <script src="questions.js?v=1796026142"></script>
+  <script src="app.js?v=1796026142"></script>
+</body>
+</html>

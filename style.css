@@ -885,3 +885,13 @@ body[data-standalone="true"] #practiceOfficial .meter-total:last-child { margin-
   .sw .btn { padding: 8px 18px; }
 }
 @media (max-width: 560px) { .sw-time { font-size: 1.3rem; } }
+
+/* ---------- prepínač verzie (krátka / dlhšia) ---------- */
+.top-right { display: flex; align-items: center; gap: 10px; justify-self: end; }
+.ver-switch { display: inline-flex; padding: 3px; border-radius: 999px; background: rgba(255, 255, 255, .1); border: 1px solid rgba(255, 255, 255, .38); }
+.ver-switch a { padding: 7px 15px; border-radius: 999px; color: rgba(255, 255, 255, .82); font-weight: 700; font-size: .86rem; line-height: 1.1; white-space: nowrap; text-decoration: none; border: 1px solid transparent; }
+.ver-switch a:hover { background: rgba(255, 255, 255, .14); color: #fff; }
+.ver-switch a.on { color: #fff; background: linear-gradient(135deg, var(--plum-bright), var(--plum)); border-color: rgba(255, 255, 255, .6); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .5); }
+.ver-switch .vs-sub { font-weight: 500; opacity: .85; }
+@media (max-width: 1100px) { .ver-switch .vs-sub { display: none; } }
+@media (max-width: 560px) { .ver-switch a { padding: 6px 11px; font-size: .8rem; } .top-right .who-chip { display: none; } }
